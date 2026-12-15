@@ -83,6 +83,10 @@ go run ./cmd/loadprobe http://127.0.0.1:8080 100 2
 
 ## CI
 
-`.gitlab-ci.yml`: `CHECK_MODE=full`, второй pipeline с `CHECK_MODE=failure`
-без `allow_failure`. Runner в этой сессии не запускался.
-`.github/workflows/ci.yml` повторяет полный прогон, если репозиторий окажется на GitHub.
+Репозиторий: https://github.com/the-student-of-school-366/Testing_final
+
+- `.github/workflows/ci.yml` запускается на push и pull request: полный прогон, код выхода 0.
+- `.github/workflows/failure.yml` запускается вручную (`workflow_dispatch`): тот же набор с `DEMO_FAIL=true`. Job должен стать красным, артефакты всё равно сохраняются. `allow_failure` нет.
+- `.gitlab-ci.yml` оставлен для runner преподавателя. На GitHub он не исполняется.
+
+На runner ставятся Go 1.27.0, Java 21, Allure 2.46.2 и Chromium. Без Allure в PATH полный прогон краснеет даже при 16 зелёных тестах.
