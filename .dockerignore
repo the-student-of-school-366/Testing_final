@@ -1,0 +1,4 @@
+artifacts
+.playwright
+.cache
+.git

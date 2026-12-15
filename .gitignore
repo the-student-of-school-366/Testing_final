@@ -1,0 +1,6 @@
+artifacts/
+.playwright/
+.cache/
+bin/
+*.exe
+*.test
